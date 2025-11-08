@@ -13,32 +13,13 @@ import * as pixel from "/lib/fpixel";
 import { generateUniqueId } from "@/utils/get-unique";
 import { Cookies } from "@/utils/cookies";
 
-/**
- * The `useCart` function is a custom hook in JavaScript that provides methods for adding products to
- * the cart and handling the checkout process.
- * @returns The useCart function returns an object with two properties: handleAddToCart and
- * handleAddAndCheckout.
- */
+
 const useCart = () => {
 	const router = useRouter();
 	const dispatch = useDispatch();
 	const { selectedProduct } = useSelector((state) => state.cart);
 	const { settings } = useSelector((state) => state.common);
 	const [AddToConversionAPI] = useAddToTrackingMutation();
-
-	/**
-	 * The function `handleAddToCart` adds a product to the cart, taking into account the selected variant
-	 * and checking for stock availability.
-	 * @param product - The product object contains information about the product, such as its name, price,
-	 * and barcodes.
-	 * @param selectedVariant - The selectedVariant parameter is an object that represents the specific
-	 * variant of a product that the user has selected. It contains information such as the size, color,
-	 * and stock quantity of the variant.
-	 * @returns The function `handleAddToCart` returns a boolean value. It returns `true` if the product is
-	 * 
-	 * successfully added to the cart, and `false` otherwise.
-	 */
-
 
 	const handleMetaPixelAddToCart = (product) => {
 		const eventID = generateUniqueId();
